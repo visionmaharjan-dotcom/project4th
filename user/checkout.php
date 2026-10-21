@@ -66,8 +66,6 @@ $user = $user_result->fetch_assoc();
 
 ?>
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
-    integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
     integrity="sha512-PgQMlq+nqFLV4ylk1gwUOgm6CtIIXkKwaIHp/PAIWHzig/lKZSEGKEysh0TCVbHJXCLN7WetD8TFecIky75ZfQ=="
     crossorigin="anonymous" />
@@ -157,12 +155,8 @@ $user = $user_result->fetch_assoc();
                             <div class="text-right">
                                 <h4>Total: NRs<span><?php echo $total_price; ?></span></h4>
                             </div>
-                            <form action="confirmation.php" method="POST">
-                                <input type="hidden" name="total_price" value="<?php echo $total_price; ?>">
-                                <input type="hidden" name="item_name" value="Order">
-                                <input type="hidden" name="item_number" value=".">
-                                <input type="hidden" name="quantity" value=".">
-                                <button type="submit" class="button">Place Order</button>
+                            <form action="payment.php" method="GET">
+                                <button type="submit" class="button">Proceed to Payment</button>
                             </form>
                         </div>
                     </div>
@@ -197,16 +191,8 @@ $user = $user_result->fetch_assoc();
                                     </span></p>
                             </div>
                             <?php
-                            $sql = "INSERT INTO cart (user_id, total_price) VALUES (?, ?)";
-                            $stmt = $conn->prepare($sql);
-                            $stmt->bind_param('id', $user_id, $final_amount);
-
-                            if (!$stmt->execute()) {
-                                echo "<script>alert('Error inserting data: " . $stmt->error . "')</script>";
-                            } else {
-                                $cart_id = $stmt->insert_id;
-                                $_SESSION['cart_id'] = $cart_id;
-                            }
+                            // Keep checkout from creating duplicate cart rows
+                            $_SESSION['cart_id'] = $cart_id;
                             ?>
                         </div>
                     </div>
@@ -217,15 +203,6 @@ $user = $user_result->fetch_assoc();
     </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-    integrity="sha512-ZvpUoO8CsapONso6LDeXg7inXOW/3A4/D9Xw/WF2pQwF/5FxHuvLSyZReCfRANefZQCxqjZREl8r9YbyY19i9A=="
-    crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"
-    integrity="sha384-pzjw8f+ua7Kw1TIqG6yfF3UI60b9AUSczov1BILqII5TE2swmNz5tovb5GldwBzT"
-    crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"
-    integrity="sha384-pzjw8f+ua7Kw1TIqG6yfF3UI60b9AUSczov1BILqII5TE2swmNz5tovb5GldwBzT"
-    crossorigin="anonymous"></script>
 <script src="checkout.js"></script>
 </body>
 </html>
