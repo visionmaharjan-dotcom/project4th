@@ -1,11 +1,19 @@
 <?php
 
-include '../admin_and_user/connection.php';
+include '../admin/connection.php';
+
+$hasStatusCol = false;
+$resCheck = $conn->query("SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'product' AND column_name = 'status' LIMIT 1");
+if ($resCheck && $resCheck->num_rows > 0) {
+    $hasStatusCol = true;
+}
 
 if (isset($_GET['product_id'])) {
-    $product_id = $_GET['product_id'];
+    $product_id = (int) $_GET['product_id'];
 
-    $query = "SELECT * FROM product WHERE id = ?";
+    $query = $hasStatusCol
+        ? "SELECT * FROM product WHERE id = ? AND status = 'Approved'"
+        : "SELECT * FROM product WHERE id = ?";
     $stmt = mysqli_prepare($conn, $query);
     mysqli_stmt_bind_param($stmt, 'i', $product_id);
     mysqli_stmt_execute($stmt);
@@ -26,7 +34,9 @@ if (isset($_GET['product_id'])) {
     }
 
     // Fetch random related products
-    $relatedQuery = "SELECT * FROM product WHERE id != ? ORDER BY RAND() LIMIT 3";
+    $relatedQuery = $hasStatusCol
+        ? "SELECT * FROM product WHERE id != ? AND status = 'Approved' ORDER BY RAND() LIMIT 3"
+        : "SELECT * FROM product WHERE id != ? ORDER BY RAND() LIMIT 3";
     $relatedStmt = mysqli_prepare($conn, $relatedQuery);
     mysqli_stmt_bind_param($relatedStmt, 'i', $product_id);
     mysqli_stmt_execute($relatedStmt);
@@ -49,9 +59,6 @@ if (isset($_GET['product_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Detail</title>
     
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-          crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../css/product_details.css">
 </head>

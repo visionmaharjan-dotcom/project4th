@@ -1,5 +1,12 @@
 
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION['username'])) {
+    header("Location: ../index.php");
+    exit();
+}
 include("header.php");
 
 ?>
@@ -18,7 +25,7 @@ include("header.php");
 
     <h1>AgroMart</h1>
     <p>Digital agriculture is a lifeline for the planet, but also for your pocket</p>
-    <a href="#"><button class="btn">explore.</button></a>
+  
 
 </div>
 

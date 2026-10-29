@@ -1,6 +1,8 @@
 <?php
 include("../admin/connection.php");
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 if(!isset($_SESSION['username'])){
     header("Location:../admin/signin_up.php");
     exit();
@@ -61,14 +63,14 @@ if(!isset($_SESSION['username'])){
         <ul>
             <li><a href="index.php">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="service.php">Service</a></li>
             <li><a href="product_page.php">Product</a></li>
             <li class="dropdown">
                 <a href="#" class="dropbtn"><i class="fa fa-user"></i><?php echo $_SESSION['username']; ?></a>
                 <div class="dropdown-content">
                     <a href="cart.php"><i class="fa fa-shopping-cart"></i>Cart</a>
+                    <a href="my_order.php"><i class="fa fa-receipt"></i>My Orders</a>
                     <a href="account.php"><i class="fa fa-user"></i>Account</a>
-                    <a href="../admin_and_user/logout.php"><i class="fa fa-sign-out-alt"></i>Logout</a>
+                    <a href="../admin/logout.php"><i class="fa fa-sign-out-alt"></i>Logout</a>
                 </div>
             </li>
         </ul>
