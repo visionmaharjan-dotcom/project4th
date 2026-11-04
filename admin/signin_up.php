@@ -32,6 +32,9 @@
             </div>
             <button type="submit" name="login">Login</button>
         </form>
+        <p style="text-align: center; margin-top: 14px;">
+            <a href="../index.php" style="color: #0a5342; text-decoration: none;">&larr; Back to Home</a>
+        </p>
     </div>
 
 
