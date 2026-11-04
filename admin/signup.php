@@ -36,6 +36,12 @@
                 <input type="password" placeholder="Password" name="password">
                 <button name="submit" type="submit">Create</button>
             </form>
+            <p style="text-align: center; margin-top: 14px;">
+                Already have an account? <a href="signin_up.php" style="color: #0a5342;">Login</a>
+            </p>
+            <p style="text-align: center; margin-top: 8px;">
+                <a href="../index.php" style="color: #0a5342; text-decoration: none;">&larr; Back to Home</a>
+            </p>
         </div>
     </div>
     
