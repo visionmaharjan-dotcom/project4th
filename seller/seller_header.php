@@ -1,13 +1,15 @@
 <?php
 include("../admin/connection.php");
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (!isset($_SESSION['username']) || !isset($_SESSION['seller_id'])) {
     header("Location:../admin/signin_up.php");
     exit();
 }
 
-$seller_id = $_SESSION['seller_id'];
+$seller_id = (int) $_SESSION['seller_id'];
 
 $sql_role = "SELECT role FROM users WHERE userid = ?";
 $stmt_role = $conn->prepare($sql_role);
@@ -16,8 +18,9 @@ $stmt_role->execute();
 
 $role_result = $stmt_role->get_result();
 $seller_row = $role_result->fetch_assoc();
+$stmt_role->close();
 
-if (!$seller_row || $seller_row['role'] != 'seller') {
+if (!$seller_row || strtolower($seller_row['role']) !== 'seller') {
     header("Location:../user/index.php");
     exit();
 }
