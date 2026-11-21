@@ -1,5 +1,7 @@
 <?php
 session_start();
+$_SESSION = [];
 session_destroy();
-header('location:signin_up.php')
+header('Location: ../index.php');
+exit();
 ?>
