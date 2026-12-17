@@ -10,15 +10,18 @@
 .rectangle {
     border: 1px solid #aaaaaa;
     border-radius: 6px;
-    width: 50%;
+    width: 82%;
+    max-width: 960px;
     background-color: #f0f0f0;
     position: relative;
     top: -30px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
-    margin-left: 25%;
+    gap: 12px;
+    padding: 12px 20px;
+    margin: 0 auto;
 }
 
 .search-bar {
@@ -43,12 +46,24 @@
 
 .dropdowns {
     display: flex;
-    padding: 0px 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 0px 8px;
 }
 
 .dropdown {
     position: relative;
-    margin-left: 50px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dropdown select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
 }
 
 .dropbtn {
@@ -123,6 +138,13 @@
     color: #000000;
     font-size: 1.1rem;
     margin: 10px 0;
+}
+
+.product .category {
+    color: #0a5342;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 4px 0;
 }
 
 .product .buttons {
