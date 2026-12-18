@@ -59,7 +59,7 @@ if(isset($_POST["submit"]))
     $contact = $_POST["phone"];
     $email = $_POST["email"];
     $username = $_POST["username"];
-    $password = $_POST["password"];
+    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
     $role = $_POST["role"];
 
     if (empty($firstname) || empty($lastname) || empty($contact) || 
