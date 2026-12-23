@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 25, 2026 at 10:30 AM
+-- Generation Time: Dec 25, 2026 at 05:27 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -242,7 +242,8 @@ INSERT INTO `product` (`id`, `name`, `price`, `image`, `description`, `seller_id
 (8, 'GreenIQ Smart Garden Hub', 780, '../images/image8.jpg', 'The GreenIQ Hub connects to various sensors and smart devices to optimize your irrigation system. It uses weather forecasts to adjust watering schedules and supports integration with smart home systems and IoT devices.', NULL, 1, 'Approved'),
 (9, 'Aeon Matrix Yardian Pro', 750, '../images/image9.jpg', 'The Yardian Pro is a smart sprinkler controller that offers real-time weather adjustments, remote control via a mobile app, and integration with security cameras for additional home monitoring features.', NULL, 4, 'Approved'),
 (10, 'wheel barrow', 2400, '../images/wheelbarrow.png', 'wheel ', 10, 2, 'Approved'),
-(12, 'water hose', 1500, '../images/prod_1798190267_430b5046.png', 'watering plants', 10, 2, 'Approved');
+(12, 'water hose', 1500, '../images/prod_1798217911_d82dc355.png', 'watering plants', 10, 2, 'Approved'),
+(13, 'Jigsaw', 1300, '../images/prod_1798219217_12b7b773.png', 'cutting wood', 15, 2, 'Approved');
 
 -- --------------------------------------------------------
 
@@ -272,7 +273,10 @@ INSERT INTO `users` (`userid`, `role`, `firstname`, `middlename`, `lastname`, `c
 (10, 'seller', 'Avash', '', 'Khadka', '9800000000', 'seller@gmail.com', 'avash', 'avash123', '100001'),
 (11, 'Customer', 'Vision', '', 'Maharjan', '9803549098', 'vision777maharjan@gmail.com', 'vision', 'vision123', '403745'),
 (12, 'Customer', 'sayujya', '', 'maharjan', '9761758990', 'sayujya@gmail.com', 'sayujya', 'sayuj123', '680696'),
-(13, 'Admin', 'Vision', '', 'Shrestha', '9803549098', 'mugiwaravision77@gmail.com', 'vision', 'vision123', '497254');
+(13, 'Admin', 'Vision', '', 'Shrestha', '9803549098', 'mugiwaravision77@gmail.com', 'vision', 'vision123', '497254'),
+(14, 'Customer', 'rijan', '', 'maharjan', '9866162342', 'rijan@g', 'rijan', '$2y$10$Bw6bZqESPaCmcKGIChjBEeOsKqkDM82cLFCq.GPMllFzJ095/1Sb2', '384106'),
+(15, 'Seller', 'Prashis', '', 'Maharjan', '9873632343', 'prashis@gmail.com', 'prasish', '$2y$10$BVS7br5EtwLZ2Jzr0mFdcOO13/ebENlRkjdMS/ZVciIIhEwLwJjuq', '204141'),
+(16, 'Admin', 'VISION', '', 'MAHARJAN', '9803549098', 'admin@gmail.com', 'admin', '$2y$10$Rm4T44pfGrWx0VAIh03abOCEYk6LSxkFAy9HjcRUw8l67GeTS89Cm', '290598');
 
 --
 -- Indexes for dumped tables
@@ -364,13 +368,13 @@ ALTER TABLE `order_item`
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `userid` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `userid` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- Constraints for dumped tables
