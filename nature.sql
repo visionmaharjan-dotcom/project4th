@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 25, 2026 at 05:27 PM
+-- Generation Time: Dec 25, 2026 at 05:58 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -68,7 +68,8 @@ INSERT INTO `cart` (`cart_id`, `user_id`, `total_price`, `cart_product`) VALUES
 (27, 11, '1350', NULL),
 (28, 11, '2160', NULL),
 (29, 11, '1350', NULL),
-(30, 11, '2160', NULL);
+(30, 11, '2160', NULL),
+(31, 14, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -156,7 +157,8 @@ INSERT INTO `orders` (`order_id`, `user_id`, `total_price`, `order_date`, `statu
 (25, 11, 2160.00, '2026-12-23 14:42:00', 'Approved', 'eSewa', 'Paid', 'AGM-20261223-156CD0', '2026-12-23 08:57:00'),
 (26, 11, 2160.00, '2026-12-24 04:34:33', 'Approved', 'eSewa', 'Paid', 'AGM-20261224-00B426', '2026-12-23 22:49:33'),
 (27, 11, 2160.00, '2026-12-25 09:42:27', 'Pending', 'eSewa', 'Paid', 'AGM-20261225-D80C63', '2026-12-25 03:57:27'),
-(28, 11, 3510.00, '2026-12-25 10:12:48', 'Approved', 'COD', 'Unpaid', NULL, NULL);
+(28, 11, 3510.00, '2026-12-25 10:12:48', 'Approved', 'COD', 'Unpaid', NULL, NULL),
+(29, 14, 1170.00, '2026-12-25 17:42:16', 'Shipped', 'Khalti', 'Paid', 'AGM-20261225-085965', '2026-12-25 11:57:16');
 
 -- --------------------------------------------------------
 
@@ -199,15 +201,12 @@ INSERT INTO `order_item` (`order_item_id`, `order_id`, `product_id`, `product_qu
 (21, 18, 10, 1, 2400.00),
 (22, 19, 1, 1, 700.00),
 (23, 19, 10, 1, 2400.00),
-(24, 20, 12, 1, 1500.00),
 (25, 21, 10, 1, 2400.00),
-(26, 22, 12, 1, 1500.00),
 (27, 23, 10, 1, 2400.00),
 (28, 24, 10, 1, 2400.00),
 (29, 25, 10, 1, 2400.00),
 (30, 26, 10, 1, 2400.00),
 (31, 27, 10, 1, 2400.00),
-(32, 28, 12, 1, 1500.00),
 (33, 28, 10, 1, 2400.00);
 
 -- --------------------------------------------------------
@@ -241,9 +240,7 @@ INSERT INTO `product` (`id`, `name`, `price`, `image`, `description`, `seller_id
 (7, 'Blossom 7 Smart Watering Controller', 750, '../images/image7.jpg', 'Blossom\'s smart watering controller uses weather data and plant types to create efficient watering schedules. It can be controlled via a mobile app and helps reduce water usage while keeping your garden healthy.', NULL, 1, 'Approved'),
 (8, 'GreenIQ Smart Garden Hub', 780, '../images/image8.jpg', 'The GreenIQ Hub connects to various sensors and smart devices to optimize your irrigation system. It uses weather forecasts to adjust watering schedules and supports integration with smart home systems and IoT devices.', NULL, 1, 'Approved'),
 (9, 'Aeon Matrix Yardian Pro', 750, '../images/image9.jpg', 'The Yardian Pro is a smart sprinkler controller that offers real-time weather adjustments, remote control via a mobile app, and integration with security cameras for additional home monitoring features.', NULL, 4, 'Approved'),
-(10, 'wheel barrow', 2400, '../images/wheelbarrow.png', 'wheel ', 10, 2, 'Approved'),
-(12, 'water hose', 1500, '../images/prod_1798217911_d82dc355.png', 'watering plants', 10, 2, 'Approved'),
-(13, 'Jigsaw', 1300, '../images/prod_1798219217_12b7b773.png', 'cutting wood', 15, 2, 'Approved');
+(10, 'wheel barrow', 2400, '../images/wheelbarrow.png', 'wheel ', 10, 2, 'Approved');
 
 -- --------------------------------------------------------
 
@@ -338,13 +335,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `cart`
 --
 ALTER TABLE `cart`
-  MODIFY `cart_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `cart_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `cart_item`
 --
 ALTER TABLE `cart_item`
-  MODIFY `cart_item_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `cart_item_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -356,19 +353,19 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `order_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `order_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `order_item`
 --
 ALTER TABLE `order_item`
-  MODIFY `order_item_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `order_item_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `users`
